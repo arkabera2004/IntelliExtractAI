@@ -2153,3 +2153,50 @@ Traceback (most recent call last):
 google.api_core.exceptions.RetryError: Timeout of 60.0s exceeded, last exception: 503 failed to connect to all addresses; last error: UNAVAILABLE: ipv4:216.239.34.223:443: FD shutdown
 2026-05-23 23:33:09 - app.extraction_routes - ERROR - process_extraction_background:50 - Extraction failed for 4dc22d2c-2865-4a8b-ae08-7f0c2c547f78: Timeout of 60.0s exceeded, last exception: 503 failed to connect to all addresses; last error: UNAVAILABLE: ipv4:216.239.34.223:443: FD shutdown
 2026-05-23 23:33:09 - app.extraction_repository - ERROR - update_error:131 - Recorded error for extraction 4dc22d2c-2865-4a8b-ae08-7f0c2c547f78
+2026-05-24 00:41:39 - app.extraction_routes - INFO - upload_and_extract:75 - Upload request received
+2026-05-24 00:41:39 - app.extraction_routes - INFO - upload_and_extract:76 -   File: Arka_Bera_RESUME.pdf
+2026-05-24 00:41:39 - app.extraction_routes - INFO - upload_and_extract:77 -   Document Type: resume
+2026-05-24 00:41:39 - app.extraction_routes - INFO - upload_and_extract:107 - File size: 124631 bytes
+2026-05-24 00:41:39 - app.extraction_routes - INFO - upload_and_extract:120 - Saving file to: uploads/Arka_Bera_RESUME.pdf
+2026-05-24 00:41:39 - app.extraction_routes - INFO - upload_and_extract:124 - File saved successfully, size: 124631 bytes
+2026-05-24 00:41:39 - app.extraction_repository - INFO - create:20 - Created extraction 18166936-01aa-47b3-bb2f-63778cb81d81
+2026-05-24 00:41:39 - app.extraction_routes - INFO - upload_and_extract:137 - Created extraction record 18166936-01aa-47b3-bb2f-63778cb81d81
+2026-05-24 00:41:39 - app.extraction_routes - INFO - upload_and_extract:149 - Started background extraction for 18166936-01aa-47b3-bb2f-63778cb81d81
+2026-05-24 00:41:39 - app.extraction_repository - INFO - update_status:75 - Updated extraction 18166936-01aa-47b3-bb2f-63778cb81d81 status to processing
+2026-05-24 00:41:39 - app.extraction_routes - INFO - process_extraction_background:42 - Starting background extraction for 18166936-01aa-47b3-bb2f-63778cb81d81
+2026-05-24 00:41:39 - app.extraction_service - INFO - extract:38 - Starting extraction for uploads/Arka_Bera_RESUME.pdf as resume
+2026-05-24 00:41:39 - app.extraction_service - INFO - extract:53 - Text quality score: 70
+2026-05-24 00:41:39 - app.extraction_service - INFO - extract:67 - Sending to Gemini for resume extraction
+2026-05-24 00:41:39 - app.gemini_service - INFO - _extract_sync:78 - Using model: gemini-2.5-flash
+2026-05-24 00:41:39 - app.gemini_service - INFO - _extract_sync:85 - Calling Gemini API for resume extraction...
+2026-05-24 00:42:01 - app.gemini_service - INFO - _extract_sync:104 - ✅ Successfully extracted using gemini-2.5-flash
+2026-05-24 00:42:01 - app.gemini_service - WARNING - _extract_json_from_response:164 - No matching closing brace found
+2026-05-24 00:42:01 - app.gemini_service - ERROR - _extract_sync:120 - No JSON found in Gemini response: ```json
+{
+  "full_name": {
+    "value": "Arka Bera",
+    "confidence": "high",
+    "note": "Extracted from the beginning of the resume text."
+  },
+  "email": {
+    "value": null,
+    "confidence": "hi
+2026-05-24 00:42:01 - app.extraction_service - ERROR - extract:97 - Extraction failed: Failed to extract JSON from API response
+Traceback (most recent call last):
+  File "/Users/arkabera/Desktop/myintellify/backend/app/services/extraction/extraction_service.py", line 68, in extract
+    gemini_response = await self.llm_service.extract_structured(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/arkabera/Desktop/myintellify/backend/app/services/llm/gemini_service.py", line 60, in extract_structured
+    return await asyncio.to_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/arkabera/miniconda3/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/arkabera/miniconda3/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/arkabera/Desktop/myintellify/backend/app/services/llm/gemini_service.py", line 121, in _extract_sync
+    raise ValueError("Failed to extract JSON from API response")
+ValueError: Failed to extract JSON from API response
+2026-05-24 00:42:01 - app.extraction_routes - ERROR - process_extraction_background:50 - Extraction failed for 18166936-01aa-47b3-bb2f-63778cb81d81: Failed to extract JSON from API response
+2026-05-24 00:42:01 - app.extraction_repository - ERROR - update_error:131 - Recorded error for extraction 18166936-01aa-47b3-bb2f-63778cb81d81
